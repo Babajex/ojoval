@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Tosin 💘</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe0ec, #fdf6f0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: #5a2a3c;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 700px;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .line {
+      font-size: 1.5rem;
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      margin: 8px 0;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      letter-spacing: 0.4rem;
+      margin: 30px 0;
+      opacity: 0;
+      animation: glowIn 2s forwards;
+      animation-delay: 4.8s;
+    }
+
+    .question {
+      font-size: 2rem;
+      margin-top: 15px;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      animation-delay: 7.2s;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      opacity: 0;
+      animation: fadeIn 2s forwards;
+      animation-delay: 8.5s;
+    }
+
+    button {
+      font-size: 1.1rem;
+      padding: 12px 28px;
+      margin: 10px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .yes {
+      background: #ff6fae;
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+    }
+
+    .yes:hover {
+      transform: scale(1.08);
+    }
+
+    .ofcourse {
+      background: #ffd1e8;
+      color: #5a2a3c;
+    }
+
+    .message {
+      font-size: 2rem;
+      margin-top: 30px;
+      display: none;
+      animation: glowIn 2s forwards;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes glowIn {
+      to {
+        opacity: 1;
+        text-shadow: 0 0 12px rgba(255, 105, 180, 0.6);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background music -->
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_4f82c5f4e6.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <div class="line" style="animation-delay: 0.5s;">Give me a <strong>T</strong></div>
+    <div class="line" style="animation-delay: 1.5s;">Give me an <strong>O</strong></div>
+    <div class="line" style="animation-delay: 2.5s;">Give me an <strong>S</strong></div>
+    <div class="line" style="animation-delay: 3.5s;">Give me an <strong>I</strong></div>
+    <div class="line" style="animation-delay: 4.2s;">Give me an <strong>N</strong></div>
+
+    <div class="name">TOSIN</div>
+
+    <div class="question">
+      Tosin, will you be my Valentine? 💘
+    </div>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="ofcourse" onclick="sayYes()">Of course 💕</button>
+    </div>
+
+    <div class="message" id="finalMessage">
+      You just made me the happiest person ever 💞
+    </div>
+  </div>
+
+  <script>
+    // Play music after interaction
+    document.body.addEventListener('click', () => {
+      document.getElementById('music').play();
+    }, { once: true });
+
+    function sayYes() {
+      document.querySelector('.buttons').style.display = 'none';
+      document.getElementById('finalMessage').style.display = 'block';
+    }
+
+    // Create floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
